@@ -30,5 +30,5 @@ The Composer package name (`mathis-vincent/symfony-ui-kit`) and the behaviour do
      -e 's#@mvincent/ui-kit#@mathis-vincent/ui-kit#g'
    ```
 
-4. Republish the assets and reinstall the JS package: `bin/console assets:install`, then `npm install`, then rebuild.
+4. Clear the cache (`bin/console cache:clear`), republish the assets and reinstall the JS package: `bin/console assets:install`, then `npm install`, then rebuild.
    You can delete the old `public/bundles/mvincentuikit/` folder.
