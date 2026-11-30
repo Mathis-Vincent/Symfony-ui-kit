@@ -1,12 +1,12 @@
 /**
  * Feedback sounds shipped with the bundle. The files live in the bundle's `public/sounds`
- * directory, published by `bin/console assets:install` under `/bundles/mvincentuikit`.
+ * directory, published by `bin/console assets:install` under `/bundles/uikit`.
  *
  * If the host application publishes them elsewhere, call `Sound.configure('/my/path/')`
  * once at boot (before the first playback).
  */
 class Sound {
-    static #path = '/bundles/mvincentuikit/sounds/internal/';
+    static #path = '/bundles/uikit/sounds/internal/';
 
     static #cache = {};
 

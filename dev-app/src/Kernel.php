@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 /*
  *
- * (c) MVincent <vmathis934@gmail.com>
+ * (c) Mathis Vincent <contact@mathis-vincent.com>
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  *
  */
 
-namespace MVincent\UiKitBundle\DevApp;
+namespace MathisVincent\UiKitBundle\DevApp;
 
-use MVincent\UiKitBundle\MVincentUiKitBundle;
+use MathisVincent\UiKitBundle\UiKitBundle;
 use Symfony\Bundle\FrameworkBundle\FrameworkBundle;
 use Symfony\Bundle\FrameworkBundle\Kernel\MicroKernelTrait;
 use Symfony\Bundle\TwigBundle\TwigBundle;
@@ -43,7 +43,7 @@ class Kernel extends BaseKernel
         yield new TwigBundle();
         yield new StimulusBundle();
         yield new WebpackEncoreBundle();
-        yield new MVincentUiKitBundle();
+        yield new UiKitBundle();
 
         if ($this->isDebug() && class_exists(WebProfilerBundle::class)) {
             yield new WebProfilerBundle();

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /*
  *
- * (c) MVincent <vmathis934@gmail.com>
+ * (c) Mathis Vincent <contact@mathis-vincent.com>
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
@@ -14,8 +14,8 @@ declare(strict_types=1);
 namespace App\Manager;
 
 use App\DTO\CardList\ArticleCardListQuery;
-use MVincent\UiKitBundle\DTO\Chart\ChartData;
-use MVincent\UiKitBundle\DTO\Chart\ChartDataset;
+use MathisVincent\UiKitBundle\DTO\Chart\ChartData;
+use MathisVincent\UiKitBundle\DTO\Chart\ChartDataset;
 use App\Repository\ArticleRepository;
 use App\Service\Format\ArticleDataTableFormatter;
 use Symfony\Contracts\Translation\TranslatorInterface;

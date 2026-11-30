@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /*
  *
- * (c) MVincent <vmathis934@gmail.com>
+ * (c) Mathis Vincent <contact@mathis-vincent.com>
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
@@ -15,8 +15,8 @@ namespace App\Repository;
 
 use App\DTO\CardList\ArticleCardListQuery;
 use App\Entity\Article;
-use MVincent\UiKitBundle\Repository\DatatableRepository;
-use MVincent\UiKitBundle\Repository\Trait\CardListQueryTrait;
+use MathisVincent\UiKitBundle\Repository\DatatableRepository;
+use MathisVincent\UiKitBundle\Repository\Trait\CardListQueryTrait;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 

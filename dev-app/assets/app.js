@@ -1,5 +1,5 @@
 import { Application } from '@hotwired/stimulus';
-import { registerUiKitControllers } from '@mvincent/ui-kit';
+import { registerUiKitControllers } from '@mathis-vincent/ui-kit';
 
 import './styles/app.scss';
 

@@ -1,7 +1,7 @@
-{% extends "@MVincentUiKit/partials/card/_card.html.twig" %}
+{% extends "@UiKit/partials/card/_card.html.twig" %}
 
 {# The host page may override `dt_controller_name`; by default it follows the bundle's stimulus_prefix. #}
-{% set dt_controller_name = dt_controller_name|default(mvincent_ui_kit.stimulus_prefix ~ 'datatables') %}
+{% set dt_controller_name = dt_controller_name|default(ui_kit.stimulus_prefix ~ 'datatables') %}
 
 {% block card_attr %}
     {{ stimulus_controller(dt_controller_name)|raw }}
@@ -49,7 +49,7 @@
         <div class="data-table-loader" {{ stimulus_target(dt_controller_name, 'loader') }}>
             <img
                 class="data-table-loader__illustration"
-                src="{{ asset(mvincent_ui_kit.asset_path ~ '/images/loading/table-coming-soon.svg') }}"
+                src="{{ asset(ui_kit.asset_path ~ '/images/loading/table-coming-soon.svg') }}"
                 alt="{{ 'loading'|trans({}, 'dataTable') }}"
             >
         </div>

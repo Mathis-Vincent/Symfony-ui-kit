@@ -46,7 +46,7 @@ php -S 127.0.0.1:8123 -t dev-app/public
 
 ## Boucle de travail
 
-Webpack est configuré avec un alias `@mvincent/ui-kit` → `../assets` : les contrôleurs
+Webpack est configuré avec un alias `@mathis-vincent/ui-kit` → `../assets` : les contrôleurs
 Stimulus et le SCSS **du bundle** sont recompilés directement, sans copie ni `npm link`.
 Les templates Twig et le PHP du bundle sont lus depuis `../templates` et `../src`. Modifier
 le bundle et rafraîchir la page suffit.
@@ -63,7 +63,7 @@ Quatre barrières, indépendantes :
    sont marqués `export-ignore` dans le `.gitattributes` du bundle. `composer require`
    télécharge par défaut l'archive *dist* (générée par `git archive`), qui les exclut : les
    fichiers ne sont même pas sur le disque.
-2. **`autoload-dev`** — le namespace `MVincent\UiKitBundle\DevApp\` est déclaré dans
+2. **`autoload-dev`** — le namespace `MathisVincent\UiKitBundle\DevApp\` est déclaré dans
    `autoload-dev`, section que Composer ignore pour un paquet installé en dépendance. Même
    présents, ces fichiers ne sont pas autoloadés.
 3. **`require-dev`** — Encore, StimulusBundle et le profiler ne sont installés que quand on

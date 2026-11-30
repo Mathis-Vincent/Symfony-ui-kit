@@ -4,7 +4,7 @@
 // components). To restyle the kit, configure the palette on its own `@use` — every
 // variable there is `!default`:
 //
-//     @use "@mvincent/ui-kit/styles/variables/palette" with ($st-primary: #123456);
+//     @use "@mathis-vincent/ui-kit/styles/variables/palette" with ($st-primary: #123456);
 //
 // That `@use` must be the first load of the palette in the build; `ui-kit` then reuses
 // the already-configured module.

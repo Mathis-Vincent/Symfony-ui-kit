@@ -2,9 +2,9 @@
 // Bootstrap, then the kit modules — exactly what a host project does. `@use` emits the
 // CSS of each module in the order the rules appear here.
 @use "sass:color";
-@use "~@mvincent/ui-kit/styles/variables/palette" as *;
+@use "~@mathis-vincent/ui-kit/styles/variables/palette" as *;
 @use "bootstrap-theme";
-@use "~@mvincent/ui-kit/styles/ui-kit";
+@use "~@mathis-vincent/ui-kit/styles/ui-kit";
 
 body {
     background-color: $st-surface;

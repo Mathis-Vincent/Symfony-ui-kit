@@ -1,5 +1,5 @@
 {
-    "name": "@mvincent/ui-kit",
+    "name": "@mathis-vincent/ui-kit",
     "version": "1.0.0",
     "description": "Front assets (Stimulus controllers + SCSS) of mathis-vincent/symfony-ui-kit.",
     "license": "MIT",

@@ -1,6 +1,6 @@
-{% extends "@MVincentUiKit/partials/card/_card.html.twig" %}
+{% extends "@UiKit/partials/card/_card.html.twig" %}
 
-{% set ch_controller_name = ch_controller_name|default(mvincent_ui_kit.stimulus_prefix ~ 'chart') %}
+{% set ch_controller_name = ch_controller_name|default(ui_kit.stimulus_prefix ~ 'chart') %}
 
 {% block card_attr %}
     {{ stimulus_controller(ch_controller_name)|raw }}
@@ -22,7 +22,7 @@
         <div class="chart-loader chart-loader--overlay" {{ stimulus_target(ch_controller_name, 'loader') }}>
             <img
                 class="chart-loader__illustration"
-                src="{{ asset(mvincent_ui_kit.asset_path ~ '/images/loading/chart-coming-soon.svg') }}"
+                src="{{ asset(ui_kit.asset_path ~ '/images/loading/chart-coming-soon.svg') }}"
                 alt="{{ 'loader.title'|trans({}, 'chart') }}"
             >
         </div>

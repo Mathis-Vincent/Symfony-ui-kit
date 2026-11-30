@@ -17,7 +17,7 @@ Encore
     .enableSassLoader()
     // The kit lives one level up, in the bundle itself: editing it rebuilds instantly.
     .addAliases({
-        '@mvincent/ui-kit': path.resolve(__dirname, '..', 'assets'),
+        '@mathis-vincent/ui-kit': path.resolve(__dirname, '..', 'assets'),
     })
 ;
 

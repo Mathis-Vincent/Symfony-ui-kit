@@ -11,7 +11,7 @@ Une table repose sur cinq couches, chacune avec une responsabilité unique :
 
 | Couche | Fichier de référence | Rôle |
 |---|---|---|
-| **Template Twig** | `@MVincentUiKit/dataTable/layout.html.twig` | Déclare la table, ses colonnes et sa configuration via des `{% set %}` / blocs. C'est ce template qu'une page **étend**. |
+| **Template Twig** | `@UiKit/dataTable/layout.html.twig` | Déclare la table, ses colonnes et sa configuration via des `{% set %}` / blocs. C'est ce template qu'une page **étend**. |
 | **Contrôleur Stimulus** | `assets/controllers/generic/datatables_controller.js` | Lit la config depuis les `data-*`, instancie DataTables en mode serveur, gère filtres / mobile / multi-sélection. |
 | **Contrôleur PHP** | ex. `Controller/CustomerController.php` | Route GET qui reçoit les paramètres DataTables, les transmet au manager, puis construit la `JsonResponse`. Aucune logique métier (hors vérification de droits). |
 | **Manager PHP** | ex. `Manager/CustomerManager.php` | Orchestre la fonctionnalité : applique le périmètre / les droits, appelle le repository puis le formatter, et renvoie la réponse DataTables prête. C'est ici que vit la logique. |
@@ -30,14 +30,14 @@ Ces fichiers sont **génériques** : ils vivent dans le bundle `mathis-vincent/s
 ne connaissent aucune entité et se partagent
 d'un projet à l'autre sans modification.
 
-- `@MVincentUiKit/dataTable/layout.html.twig` — le layout de table étendable.
-- `@MVincentUiKit/partials/card/_card.html.twig` — la carte dont hérite le layout.
+- `@UiKit/dataTable/layout.html.twig` — le layout de table étendable.
+- `@UiKit/partials/card/_card.html.twig` — la carte dont hérite le layout.
 - `assets/controllers/generic/datatables_controller.js` — le contrôleur Stimulus.
 - `src/Repository/DatatableRepository.php` — la classe abstraite (tri sécurisé +
   pagination + assemblage de la réponse).
-- `@MVincentUiKit/dataTable/generic/checkbox.html.twig` — case à cocher de ligne.
-- `@MVincentUiKit/dataTable/generic/text.html.twig` — cellule texte (`text`, `class`, `title`).
-- `@MVincentUiKit/dataTable/generic/link.html.twig` — cellule lien (`url`, `text`, `class`, `title`).
+- `@UiKit/dataTable/generic/checkbox.html.twig` — case à cocher de ligne.
+- `@UiKit/dataTable/generic/text.html.twig` — cellule texte (`text`, `class`, `title`).
+- `@UiKit/dataTable/generic/link.html.twig` — cellule lien (`url`, `text`, `class`, `title`).
 - Les styles `assets/styles/modules/datatable/*.scss` et le partial
   `assets/styles/modules/_datatable-loader.scss` (overlay d'illustration + fondu, cf. §13).
 - L'illustration de chargement `public/images/loading/table-coming-soon.svg`, affichée
@@ -100,7 +100,7 @@ sont soit des scalaires, soit du HTML déjà rendu (voir formatter).
 ### 4.1 Template (`templates/pages/xxx/list.html.twig`)
 
 ```twig
-{% extends "@MVincentUiKit/dataTable/layout.html.twig" %}
+{% extends "@UiKit/dataTable/layout.html.twig" %}
 
 {% set dt_url_populate = url('app_users_list_datatable') %}
 

@@ -2,7 +2,7 @@
 // Single source of truth for the application's brand colors.
 //
 // Loaded as a Sass module: configure it from the host application with
-// `@use "@mvincent/ui-kit/styles/variables/palette" with ($st-primary: #123456);`
+// `@use "@mathis-vincent/ui-kit/styles/variables/palette" with ($st-primary: #123456);`
 // The `with` clause must appear on the FIRST load of this module in the build,
 // so put it above the `@use` of "ui-kit" in the application stylesheet.
 

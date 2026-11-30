@@ -520,7 +520,7 @@ export default class extends BaseController {
         }
 
         // The popup controller is registered under the same prefix as this one, whatever the
-        // host chose in `mvincent_ui_kit.stimulus_prefix`.
+        // host chose in `ui_kit.stimulus_prefix`.
         const popup = this.identifier.replace(/datatables$/, '') + 'popup';
 
         let items = '';

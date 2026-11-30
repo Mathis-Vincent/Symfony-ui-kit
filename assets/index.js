@@ -5,7 +5,7 @@
  * Twig layouts use (`stimulus_prefix` in the bundle configuration, `generic--` by default):
  *
  *     import { Application } from '@hotwired/stimulus';
- *     import { registerUiKitControllers } from '@mvincent/ui-kit';
+ *     import { registerUiKitControllers } from '@mathis-vincent/ui-kit';
  *
  *     const app = Application.start();
  *     registerUiKitControllers(app);
@@ -23,7 +23,7 @@ import { setTranslator, translate } from './translator';
 
 /**
  * @param {import('@hotwired/stimulus').Application} application
- * @param {string} prefix must match the bundle's `mvincent_ui_kit.stimulus_prefix`
+ * @param {string} prefix must match the bundle's `ui_kit.stimulus_prefix`
  */
 function registerUiKitControllers(application, prefix = 'generic--') {
     application.register(`${prefix}card-list`, CardListController);

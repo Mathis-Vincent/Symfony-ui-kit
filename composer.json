@@ -14,8 +14,8 @@
     ],
     "authors": [
         {
-            "name": "MVincent",
-            "email": "vmathis934@gmail.com"
+            "name": "Mathis Vincent",
+            "email": "contact@mathis-vincent.com"
         }
     ],
     "require": {
@@ -43,12 +43,12 @@
     },
     "autoload": {
         "psr-4": {
-            "MVincent\\UiKitBundle\\": "src/"
+            "MathisVincent\\UiKitBundle\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "MVincent\\UiKitBundle\\DevApp\\": "dev-app/src/"
+            "MathisVincent\\UiKitBundle\\DevApp\\": "dev-app/src/"
         }
     },
     "scripts": {
@@ -56,7 +56,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "2.1.x-dev"
+            "dev-main": "3.0.x-dev"
         }
     },
     "minimum-stability": "stable",

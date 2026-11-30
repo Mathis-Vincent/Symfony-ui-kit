@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /*
  *
- * (c) MVincent <vmathis934@gmail.com>
+ * (c) Mathis Vincent <contact@mathis-vincent.com>
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace App\DTO\CardList;
 
-use MVincent\UiKitBundle\DTO\CardList\CardListQuery;
+use MathisVincent\UiKitBundle\DTO\CardList\CardListQuery;
 
 /**
  * How to carry business filters on a card list: extend the generic query and declare one typed

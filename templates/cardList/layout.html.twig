@@ -1,7 +1,7 @@
-{% extends mvincent_ui_kit.base_layout %}
+{% extends ui_kit.base_layout %}
 
-{% set cl_controller_name = cl_controller_name|default(mvincent_ui_kit.stimulus_prefix ~ 'card-list') %}
-{% set cl_offcanvas_controller_name = cl_offcanvas_controller_name|default(mvincent_ui_kit.stimulus_prefix ~ 'offcanvas') %}
+{% set cl_controller_name = cl_controller_name|default(ui_kit.stimulus_prefix ~ 'card-list') %}
+{% set cl_offcanvas_controller_name = cl_offcanvas_controller_name|default(ui_kit.stimulus_prefix ~ 'offcanvas') %}
 
 {% block content %}
     {% set cl_per_row = cl_per_row|default(4) %}
@@ -134,7 +134,7 @@
             >
                 <img
                     class="card-list__placeholder-illustration"
-                    src="{{ asset(mvincent_ui_kit.asset_path ~ '/images/loading/cards-coming-soon.svg') }}"
+                    src="{{ asset(ui_kit.asset_path ~ '/images/loading/cards-coming-soon.svg') }}"
                     alt="{{ cl_loading_label }}"
                 >
             </div>
@@ -143,7 +143,7 @@
         <div class="card-list__more-loader d-none" {{ stimulus_target(cl_controller_name, 'loader') }}>
             <img
                 class="card-list__more-loader-illustration"
-                src="{{ asset(mvincent_ui_kit.asset_path ~ '/images/loading/cards-coming-soon.svg') }}"
+                src="{{ asset(ui_kit.asset_path ~ '/images/loading/cards-coming-soon.svg') }}"
                 alt="{{ cl_loading_label }}"
             >
         </div>

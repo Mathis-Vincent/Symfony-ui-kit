@@ -1,4 +1,4 @@
-# MVincent UI Kit Bundle
+# Symfony UI Kit Bundle
 
 [![CI](https://github.com/Mathis-Vincent/Symfony-ui-kit/actions/workflows/ci.yaml/badge.svg)](https://github.com/Mathis-Vincent/Symfony-ui-kit/actions/workflows/ci.yaml)
 [![Latest Version](https://img.shields.io/packagist/v/mathis-vincent/symfony-ui-kit.svg)](https://packagist.org/packages/mathis-vincent/symfony-ui-kit)
@@ -21,11 +21,11 @@ consomme**, le **back répond en JSON**.
 ## Contenu
 
 ```
-src/                MVincent\UiKitBundle\ — DTO, repositories abstraits, trait, extension Twig
+src/                MathisVincent\UiKitBundle\ — DTO, repositories abstraits, trait, extension Twig
 config/             services du bundle
-templates/          layouts Twig, namespace @MVincentUiKit
+templates/          layouts Twig, namespace @UiKit
 translations/       domaines cardList, chart, dataTable (fr)
-assets/             contrôleurs Stimulus, SCSS, entrypoint @mvincent/ui-kit
+assets/             contrôleurs Stimulus, SCSS, entrypoint @mathis-vincent/ui-kit
 public/             illustrations de chargement + sons (publiés par assets:install)
 docs/               les trois guides de référence
 examples/           application de démonstration (hors autoload, ne sert que de doc vivante)
@@ -49,7 +49,7 @@ Les domaines de traduction du kit sont en `+intl-icu` : l'extension
 Si Flex ne l'a pas fait, ajouter dans `config/bundles.php` :
 
 ```php
-MVincent\UiKitBundle\MVincentUiKitBundle::class => ['all' => true],
+MathisVincent\UiKitBundle\UiKitBundle::class => ['all' => true],
 ```
 
 ### 3. Publier les assets publics (illustrations + sons)
@@ -58,16 +58,16 @@ MVincent\UiKitBundle\MVincentUiKitBundle::class => ['all' => true],
 php bin/console assets:install public
 ```
 
-Les fichiers atterrissent dans `public/bundles/mvincentuikit/`.
+Les fichiers atterrissent dans `public/bundles/uikit/`.
 
 ### 4. Configuration (optionnelle)
 
-`config/packages/mvincent_ui_kit.yaml` :
+`config/packages/ui_kit.yaml` :
 
 ```yaml
-mvincent_ui_kit:
+ui_kit:
     # base publique des assets du kit
-    asset_path: 'bundles/mvincentuikit'
+    asset_path: 'bundles/uikit'
     # préfixe des noms de contrôleurs Stimulus
     stimulus_prefix: 'generic--'
     # layout dont hérite la page CardList — à pointer sur le layout de l'application
@@ -81,7 +81,7 @@ Le `package.json` du projet hôte référence les assets du bundle :
 ```json
 {
     "dependencies": {
-        "@mvincent/ui-kit": "file:vendor/mathis-vincent/symfony-ui-kit/assets"
+        "@mathis-vincent/ui-kit": "file:vendor/mathis-vincent/symfony-ui-kit/assets"
     }
 }
 ```
@@ -90,7 +90,7 @@ Puis, au démarrage de l'application Stimulus :
 
 ```js
 import { Application } from '@hotwired/stimulus';
-import { registerUiKitControllers, setTranslator } from '@mvincent/ui-kit';
+import { registerUiKitControllers, setTranslator } from '@mathis-vincent/ui-kit';
 import { createTranslator } from '@symfony/ux-translator';
 import { localeFallbacks, messages } from '../var/translations';
 
@@ -110,15 +110,15 @@ dépréciation Dart Sass.
 `app.scss` :
 
 ```scss
-@use "~@mvincent/ui-kit/styles/variables/palette" as *; // la palette d'abord
+@use "~@mathis-vincent/ui-kit/styles/variables/palette" as *; // la palette d'abord
 @use "bootstrap-theme";                                 // puis Bootstrap (voir ci-dessous)
-@use "~@mvincent/ui-kit/styles/ui-kit";                 // puis les modules du kit
+@use "~@mathis-vincent/ui-kit/styles/ui-kit";                 // puis les modules du kit
 ```
 
 `_bootstrap-theme.scss` :
 
 ```scss
-@use "~@mvincent/ui-kit/styles/variables/bootstrap" as *; // mappe la palette sur Bootstrap
+@use "~@mathis-vincent/ui-kit/styles/variables/bootstrap" as *; // mappe la palette sur Bootstrap
 
 @import "~bootstrap/scss/bootstrap";
 ```
@@ -135,7 +135,7 @@ Toutes les variables `$st-*` de la palette sont `!default` : configure-les sur l
 chargement du module, c'est-à-dire la première ligne d'`app.scss`.
 
 ```scss
-@use "~@mvincent/ui-kit/styles/variables/palette" as * with (
+@use "~@mathis-vincent/ui-kit/styles/variables/palette" as * with (
     $st-primary: #123456,
     $st-accent: #0F9D58,
 );
@@ -167,7 +167,7 @@ Depuis `vendor/`, la résolution par défaut suffit.
 Une page étend le layout du module voulu et ne déclare que sa configuration :
 
 ```twig
-{% extends "@MVincentUiKit/dataTable/layout.html.twig" %}
+{% extends "@UiKit/dataTable/layout.html.twig" %}
 
 {% set dt_url_populate = url('app_articles_list_datatable') %}
 {% set dt_page_length = 25 %}
@@ -176,12 +176,12 @@ Une page étend le layout du module voulu et ne déclare que sa configuration :
 
 Côté PHP, les briques à étendre :
 
-- `MVincent\UiKitBundle\Repository\DatatableRepository` — repository DataTables (tri sécurisé,
+- `MathisVincent\UiKitBundle\Repository\DatatableRepository` — repository DataTables (tri sécurisé,
   pagination, assemblage de la réponse) ;
-- `MVincent\UiKitBundle\Repository\Trait\CardListQueryTrait` — recherche + pagination CardList ;
-- `MVincent\UiKitBundle\DTO\CardList\CardListQuery` — requête CardList immuable ;
-- `MVincent\UiKitBundle\DTO\Chart\ChartData` / `ChartDataset` — contrat de données Chart ;
-- `MVincent\UiKitBundle\Service\Format\AbstractDataTableRowFormatter` — formatage de lignes.
+- `MathisVincent\UiKitBundle\Repository\Trait\CardListQueryTrait` — recherche + pagination CardList ;
+- `MathisVincent\UiKitBundle\DTO\CardList\CardListQuery` — requête CardList immuable ;
+- `MathisVincent\UiKitBundle\DTO\Chart\ChartData` / `ChartDataset` — contrat de données Chart ;
+- `MathisVincent\UiKitBundle\Service\Format\AbstractDataTableRowFormatter` — formatage de lignes.
 
 Le dossier `examples/` contient une application complète (entités `Article` / `Category`,
 contrôleur, manager, repository, formatter, templates) qui câble les trois modules. Il est

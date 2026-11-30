@@ -17,7 +17,7 @@ Une liste de cartes repose sur cinq couches, chacune avec une responsabilité un
 
 | Couche | Fichier de référence | Rôle |
 |---|---|---|
-| **Template Twig** | `@MVincentUiKit/cardList/layout.html.twig` | Déclare la grille, le prototype de carte (titre, sous-titre, lignes de stats) et la configuration via des `{% set %}` / blocs. C'est ce template qu'une page **étend**. |
+| **Template Twig** | `@UiKit/cardList/layout.html.twig` | Déclare la grille, le prototype de carte (titre, sous-titre, lignes de stats) et la configuration via des `{% set %}` / blocs. C'est ce template qu'une page **étend**. |
 | **Contrôleur Stimulus** | `assets/controllers/generic/card_list_controller.js` | Lit la config depuis les `data-*`, appelle en AJAX la route, construit chaque carte depuis le `<template>`, gère recherche / filtres / « charger plus » / « tout charger ». |
 | **Contrôleur PHP** | ex. `Controller/SiteController.php` | Route GET qui reçoit les paramètres via `#[MapQueryParameter]`, construit un `CardListQuery`, le transmet au manager, puis construit la `JsonResponse`. Aucune logique métier (hors droits / génération d'URL). |
 | **Manager PHP** | ex. `Manager/SiteManager.php` | Orchestre la fonctionnalité : résout le périmètre / les droits, appelle le repository, enrichit chaque item, calcule `hasMore`, et renvoie la page prête. C'est ici que vit la logique. |
@@ -38,7 +38,7 @@ Ces fichiers sont **génériques** : ils vivent dans le bundle `mathis-vincent/s
 ne connaissent aucune entité et se partagent
 d'un projet à l'autre sans modification.
 
-- `@MVincentUiKit/cardList/layout.html.twig` — le layout de liste étendable (prototype de
+- `@UiKit/cardList/layout.html.twig` — le layout de liste étendable (prototype de
   carte + toolbar + grille + pied de page).
 - `assets/controllers/generic/card_list_controller.js` — le contrôleur Stimulus.
 - `src/DTO/CardList/CardListQuery.php` — la requête immuable (normalise search / page /
@@ -120,7 +120,7 @@ C'est le cœur du module : front et back se parlent avec les **noms de champs**
 ### 4.1 Template (`templates/pages/xxx/list.html.twig`)
 
 ```twig
-{% extends "@MVincentUiKit/cardList/layout.html.twig" %}
+{% extends "@UiKit/cardList/layout.html.twig" %}
 
 {% set cl_url = path('app_sites_cards') %}
 {% set cl_title_field = 'name' %}

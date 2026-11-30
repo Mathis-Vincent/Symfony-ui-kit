@@ -8,7 +8,7 @@
  *
  *     import { createTranslator } from '@symfony/ux-translator';
  *     import { localeFallbacks, messages } from '../var/translations';
- *     import { setTranslator } from '@mvincent/ui-kit/translator';
+ *     import { setTranslator } from '@mathis-vincent/ui-kit/translator';
  *
  *     const translator = createTranslator({ messages, locale: 'fr', localeFallbacks });
  *     setTranslator((key, params, domain) => translator.trans(key, params, domain));

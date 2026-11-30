@@ -6,6 +6,6 @@
 // The `@import` below is the only one left in the chain; it disappears when Bootstrap
 // ships as a Sass module.
 
-@use "~@mvincent/ui-kit/styles/variables/bootstrap" as *;
+@use "~@mathis-vincent/ui-kit/styles/variables/bootstrap" as *;
 
 @import "~bootstrap/scss/bootstrap";

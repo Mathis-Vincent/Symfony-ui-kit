@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /*
  *
- * (c) MVincent <vmathis934@gmail.com>
+ * (c) Mathis Vincent <contact@mathis-vincent.com>
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\DTO\CardList\ArticleCardListQuery;
-use MVincent\UiKitBundle\DTO\CardList\CardListQuery;
+use MathisVincent\UiKitBundle\DTO\CardList\CardListQuery;
 use App\Manager\ArticleManager;
 use App\Repository\CategoryRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;

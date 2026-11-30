@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 /*
  *
- * (c) MVincent <vmathis934@gmail.com>
+ * (c) Mathis Vincent <contact@mathis-vincent.com>
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  *
  */
 
-namespace MVincent\UiKitBundle\Repository\Trait;
+namespace MathisVincent\UiKitBundle\Repository\Trait;
 
-use MVincent\UiKitBundle\DTO\CardList\CardListQuery;
+use MathisVincent\UiKitBundle\DTO\CardList\CardListQuery;
 use Doctrine\ORM\QueryBuilder;
 
 /**

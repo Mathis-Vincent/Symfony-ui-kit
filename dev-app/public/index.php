@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use MVincent\UiKitBundle\DevApp\Kernel;
+use MathisVincent\UiKitBundle\DevApp\Kernel;
 
 require dirname(__DIR__, 2).'/vendor/autoload.php';
 

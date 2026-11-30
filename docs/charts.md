@@ -14,7 +14,7 @@ autres rendent des lignes ou des cartes, Chart rend un `<canvas>`.
 
 | Couche | Fichier de référence | Rôle |
 |---|---|---|
-| **Template Twig** | `@MVincentUiKit/chart/layout.html.twig` | Déclare le type de graphique, la source des données et la légende via des `{% set %}`. C'est ce template qu'une page **étend**. |
+| **Template Twig** | `@UiKit/chart/layout.html.twig` | Déclare le type de graphique, la source des données et la légende via des `{% set %}`. C'est ce template qu'une page **étend**. |
 | **Contrôleur Stimulus** | `assets/controllers/generic/chart_controller.js` | Lit la config depuis les `data-*`, récupère les données (inline ou AJAX), attribue les couleurs manquantes, instancie Chart.js et rend la légende HTML. |
 | **DTO PHP** | `src/DTO/Chart/ChartData.php` + `ChartDataset.php` | Le contrat de données, `JsonSerializable` : c'est le **seul** format que le front sait consommer. |
 | **Manager PHP** | ex. `Manager/Controller/DashboardManager.php` | Transforme les lignes du repository en `ChartData` (libellés, valeurs, couleurs métier, traductions). C'est ici que vit la logique. |
@@ -32,8 +32,8 @@ si nécessaire.
 Ces fichiers sont **génériques** : ils vivent dans le bundle `mathis-vincent/symfony-ui-kit`,
 ne connaissent aucune entité et se partagent d'un projet à l'autre sans modification.
 
-- `@MVincentUiKit/chart/layout.html.twig` — le layout de graphique étendable (canvas + légende +
-  loader), qui hérite de `@MVincentUiKit/partials/card/_card.html.twig`.
+- `@UiKit/chart/layout.html.twig` — le layout de graphique étendable (canvas + légende +
+  loader), qui hérite de `@UiKit/partials/card/_card.html.twig`.
 - `assets/controllers/generic/chart_controller.js` — le contrôleur Stimulus.
 - `src/DTO/Chart/ChartData.php` et `src/DTO/Chart/ChartDataset.php` — le contrat de données.
 - Les styles `assets/styles/modules/charts/_charts.scss` (BEM : `chart-container`
@@ -42,7 +42,7 @@ ne connaissent aucune entité et se partagent d'un projet à l'autre sans modifi
   tous deux importés par `compile.scss`.
 - L'illustration `public/images/loading/chart-coming-soon.svg`, servie en overlay
   pendant le chargement (cf. §8).
-- `@MVincentUiKit/partials/_chart_loader.html.twig` — la même illustration **sans** overlay, pour
+- `@UiKit/partials/_chart_loader.html.twig` — la même illustration **sans** overlay, pour
   afficher un « graphique à venir » en dehors du module (emplacement réservé, carte non
   encore alimentée).
 - Les clés de traduction du domaine `chart` (`translations/chart+intl-icu.fr.yaml`).
@@ -101,7 +101,7 @@ Deux règles à ne jamais casser :
 ### 4.1 Template (`templates/pages/xxx/mon_graphique.html.twig`)
 
 ```twig
-{% extends "@MVincentUiKit/chart/layout.html.twig" %}
+{% extends "@UiKit/chart/layout.html.twig" %}
 
 {% set ch_type = 'pie' %}
 {% set ch_json = chart|json_encode %}

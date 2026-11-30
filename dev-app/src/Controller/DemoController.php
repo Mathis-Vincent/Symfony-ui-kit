@@ -4,17 +4,17 @@ declare(strict_types=1);
 
 /*
  *
- * (c) MVincent <vmathis934@gmail.com>
+ * (c) Mathis Vincent <contact@mathis-vincent.com>
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  *
  */
 
-namespace MVincent\UiKitBundle\DevApp\Controller;
+namespace MathisVincent\UiKitBundle\DevApp\Controller;
 
-use MVincent\UiKitBundle\DTO\Chart\ChartData;
-use MVincent\UiKitBundle\DTO\Chart\ChartDataset;
+use MathisVincent\UiKitBundle\DTO\Chart\ChartData;
+use MathisVincent\UiKitBundle\DTO\Chart\ChartDataset;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
@@ -35,7 +35,7 @@ class DemoController extends AbstractController
     private const array TAGS = ['PHP', 'Symfony', 'Twig', 'Stimulus', 'SCSS'];
 
     /** Published by `assets:install`, so the media zone points at a real file. */
-    private const string MEDIA_IMAGE = '/bundles/mvincentuikit/images/loading/cards-coming-soon.svg';
+    private const string MEDIA_IMAGE = '/bundles/uikit/images/loading/cards-coming-soon.svg';
 
     #[Route('/', name: 'demo_home', methods: ['GET'])]
     public function home(): Response
@@ -53,7 +53,7 @@ class DemoController extends AbstractController
 
     /**
      * Server-side DataTables endpoint: same request/response contract as
-     * `MVincent\UiKitBundle\Repository\DatatableRepository`, applied to an array.
+     * `MathisVincent\UiKitBundle\Repository\DatatableRepository`, applied to an array.
      */
     #[Route('/datatable/data', name: 'demo_datatable_data', methods: ['GET'])]
     public function datatableData(
